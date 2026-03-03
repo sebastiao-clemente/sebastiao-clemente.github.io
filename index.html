@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Sebastião Clemente</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<style>
+:root{
+  --bg:#030f12;
+  --accent:#0e9faa;
+  --accent2:#00d4c8;
+  --text:#eafafc;
+  --muted:#7fb8bf;
+  --card:#071820;
+  --border:#0e3040;
+  --r:18px;
+  --shadow:0 18px 45px rgba(0,0,0,.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Inter",sans-serif;
+  background:radial-gradient(circle at top,#0a2a30 0,#030f12 55%);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.orb{
+  position:fixed;width:200px;height:200px;border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle at 30% 30%,#a0fff8,#0e9faa 45%,transparent 70%);
+  opacity:.2;filter:blur(14px);
+  transform:translate3d(-50%,-50%,0);
+  z-index:9999;
+}
+nav.topnav{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  width:min(1040px,92vw);padding:10px 22px;border-radius:999px;
+  background:rgba(3,15,18,.92);
+  border:1px solid rgba(14,100,115,.55);
+  box-shadow:0 18px 40px rgba(0,0,0,.6);
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(18px);z-index:1000;
+}
+.logo{font-weight:700;letter-spacing:.12em;font-size:.95rem;text-transform:uppercase;color:var(--accent2)}
+nav.topnav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;position:relative}
+nav.topnav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s ease}
+nav.topnav a:hover{color:var(--text)}
+nav.topnav a:hover::after{width:100%}
+section{padding:90px 7vw;position:relative;z-index:1}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding-top:140px}
+#hero .glow{position:absolute;inset:0;background:radial-gradient(circle at top left,rgba(14,159,170,.35),transparent 60%),radial-gradient(circle at bottom right,rgba(0,212,200,.2),transparent 60%);z-index:0}
+.hero-card{position:relative;z-index:1;max-width:720px;padding:40px 36px 38px;border-radius:32px;background:radial-gradient(circle at top left,rgba(14,159,170,.18),transparent 60%),rgba(3,15,18,.92);border:1px solid rgba(14,120,140,.6);box-shadow:var(--shadow)}
+.tagline{font-size:.85rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin-bottom:10px}
+.hero-card h1{font-size:clamp(2.2rem,3vw,3rem);line-height:1.1;margin-bottom:14px}
+.hero-card p{font-size:.97rem;color:var(--muted);margin-bottom:8px;line-height:1.6}
+.hero-card p:last-of-type{margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border-radius:999px;font-size:.9rem;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.16);transition:all .2s ease-out}
+.btn.p{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#030f12;border-color:transparent;font-weight:600}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(14,159,170,.5)}
+.btn.g{background:rgba(3,20,25,.8);color:var(--text)}
+.btn.g:hover{background:rgba(10,35,42,.96)}
+#timeline{background:radial-gradient(circle at top,#0a2a30 0,#030f12 60%)}
+#timeline h2{font-size:1.9rem;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:32px;max-width:520px}
+.tline{max-width:860px;margin:0 auto;display:grid;gap:22px}
+.titem{padding:20px 22px 18px;border-radius:var(--r);background:linear-gradient(145deg,#071e24,#030f12);border:1px solid var(--border);box-shadow:0 16px 38px rgba(0,0,0,.5);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.titem:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 24px 50px rgba(0,0,0,.7);border-color:rgba(0,212,200,.6)}
+.tdate{font-size:.78rem;text-transform:uppercase;letter-spacing:.18em;color:var(--accent2);display:block;margin-bottom:6px}
+.titem h3{font-size:1.05rem;margin-bottom:8px}
+.titem p{font-size:.93rem;color:var(--muted);line-height:1.5;margin-bottom:4px}
+#about{background:radial-gradient(circle at top,#081e24 0,#030f12 60%)}
+#about h2{font-size:1.8rem;margin-bottom:20px}
+.about-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr);gap:36px;align-items:start}
+.about-grid p{color:var(--muted);line-height:1.6;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{padding:7px 14px;border-radius:999px;border:1px solid rgba(14,159,170,.6);background:rgba(3,15,20,.9);font-size:.82rem;color:var(--accent2)}
+#hobbies{background:radial-gradient(circle at bottom,#0a2a30 0,#030f12 60%)}
+#hobbies h2{font-size:1.8rem;margin-bottom:20px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.hcard{padding:22px 20px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--border);box-shadow:0 14px 34px rgba(0,0,0,.55);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.hcard:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.7);border-color:rgba(0,212,200,.45)}
+.hcard h3{font-size:1rem;margin-bottom:8px;color:var(--accent2)}
+.hcard p{font-size:.93rem;color:var(--muted);line-height:1.5}
+#skills{background:radial-gradient(circle at center,#081e24 0,#030f12 60%)}
+#skills h2{font-size:1.8rem;margin-bottom:20px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.scard{padding:20px 18px 16px;border-radius:var(--r);background:linear-gradient(145deg,#071e24,#030f12);border:1px solid var(--border);box-shadow:0 16px 36px rgba(0,0,0,.6);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.scard:hover{transform:translateY(-3px);box-shadow:0 22px 45px rgba(0,0,0,.75);border-color:rgba(14,159,170,.8)}
+.scard h3{font-size:1rem;margin-bottom:6px;color:var(--accent2)}
+.scard p{font-size:.93rem;color:var(--muted)}
+#contact{background:#030f12;text-align:center;padding-bottom:80px}
+#contact h2{font-size:1.8rem;margin-bottom:10px}
+#contact>p{max-width:500px;margin:0 auto 22px;color:var(--muted)}
+.clinks{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.footnote{font-size:.8rem;color:#3a6e78;margin-top:16px}
+.fade{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade.in{opacity:1;transform:translateY(0)}
+@media(max-width:768px){
+  nav.topnav a{margin-left:10px;font-size:.8rem}
+  section{padding-inline:6vw}
+  .about-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="orb" id="orb"></div>
+
+<nav class="topnav">
+  <div class="logo">SC</div>
+  <div>
+    <a href="#hero">Home</a>
+    <a href="#timeline">Path</a>
+    <a href="#about">Background</a>
+    <a href="#hobbies">Life</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="glow"></div>
+  <div class="hero-card fade">
+    <p class="tagline">Lisbon ↔ Madrid</p>
+    <h1>Bem vindo/a to my hello page! </h1>
+    <p>Mechanical engineer turned data, building products, teams and stories that are actually cool.</p>
+    <p>Currently doing a Master in Business Analytics &amp; Data Science at IE Business School · Madrid.</p>
+    <div class="btns">
+      <a href="#timeline" class="btn p">See my path</a>
+      <a href="CV_Sebastiao_Clemente.pdf" target="_blank" class="btn g">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2>My path so far</h2>
+  <p class="sub">From engineering and startups to data-driven decisions.</p>
+  <div class="tline">
+
+    <article class="titem fade">
+      <span class="tdate">Sep 2021 – Jul 2025</span>
+      <h3>Bachelor in Mechanical Engineering · IST · Lisbon</h3>
+      <p>5 years diving deep into how things work — from thermodynamics and manufacturing to sensors and embedded systems.</p>
+      <p>Final project: real-time data dashboard in Python integrating OBD-II and an ESP32-based circuit for brake wear emissions monitoring in vehicles.</p>
+    </article>
+
+    <article class="titem fade">
+      <span class="tdate">Sep 2022 – Sep 2023</span>
+      <h3>Co‑Founder · ViewBuzz · JUNITEC · Lisbon</h3>
+      <p>While in my degree, co-founded ViewBuzz inside JUNITEC's Innovation Department — a marketplace to help streamers grow visibility and revenue.</p>
+      <p>Presented at South Summit Madrid, connecting with investors, industry leaders and a Twitch-certified professional.</p>
+    </article>
+
+    <article class="titem fade">
+      <span class="tdate">Jun 2023 – Jun 2024</span>
+      <h3>Human Resources · JUNITEC · Lisbon</h3>
+      <p>Recruitment, onboarding and team engagement — organizing events and volunteer initiatives to keep the organization alive and moving.</p>
+      <p>Learned how to build teams, not just slides.</p>
+    </article>
+
+    <article class="titem fade">
+      <span class="tdate">Jun 2024 – Jul 2025</span>
+      <h3>APOLLO Program Manager · JUNITEC · Lisbon</h3>
+      <p>Led APOLLO, a university-based startup accelerator supporting early-stage and seed-stage startups in AI and HealthTech.</p>
+      <p>Structured and scaled the program from ideation to investment readiness, building partnerships with Unicorn Factory Lisboa, LISPOLIS and HealthTech Portugal.</p>
+    </article>
+
+    <article class="titem fade">
+      <span class="tdate">2025 – 2026</span>
+      <h3>Master in Business Analytics &amp; Data Science · IE · Madrid</h3>
+      <p>Combining analytics, machine learning and business to bridge technology, product and people.</p>
+    </article>
+
+  </div>
+</section>
+
+<section id="about">
+  <h2>Background &amp; what I care about</h2>
+  <div class="about-grid">
+    <div>
+      <p>I started from Mechanical Engineering because I "love understanding how things work in the real world" (bla bla - I LOVED cars basically...). Along the way, I found startups, people and data — and realized I could mix all three.</p>
+      <p>Today I'm focused on turning data into decisions and programs into momentum: helping founders, teams and products move from ideas to something people actually use.</p>
+    </div>
+    <div class="tags">
+      <span>Startup programs</span>
+      <span>Analytics &amp; data</span>
+      <span>Product &amp; strategy</span>
+      <span>Team building</span>
+      <span>Storytelling</span>
+    </div>
+  </div>
+</section>
+
+<section id="hobbies">
+  <h2>Outside of the screen</h2>
+  <div class="hgrid">
+    <article class="hcard fade">
+      <h3>Music</h3>
+      <p>Guitar professor and eternal learner. Some of my best ideas come with a riff.</p>
+    </article>
+    <article class="hcard fade">
+      <h3>Sports</h3>
+      <p>Football, years of tennis and surf. I like environments that keep me moving and sharp — on a pitch, on a court or on a wave.</p>
+    </article>
+    <article class="hcard fade">
+      <h3>Community &amp; events</h3>
+      <p>I enjoy designing programs and spaces where people connect, share and build things together.</p>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>What I work with</h2>
+  <div class="sgrid">
+    <div class="scard fade">
+      <h3>Data &amp; Analytics</h3>
+      <p>Python, SQL, Power BI, Tableau.</p>
+    </div>
+    <div class="scard fade">
+      <h3>Engineering &amp; Tools</h3>
+      <p>SolidWorks, AutoCAD, Matlab, Ansys, SAIA PG5, Linux.</p>
+    </div>
+    <div class="scard fade">
+      <h3>Programs &amp; People</h3>
+      <p>Program management, HR &amp; recruitment, partnerships, mentoring coordination, event design.</p>
+    </div>
+    <div class="scard fade">
+      <h3>Languages</h3>
+      <p>Portuguese (native), English (fluent), Spanish (intermediate).</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Let's talk</h2>
+  <p>If you want to talk about data, startups, programs, or music — feel free to reach out.</p>
+  <div class="clinks">
+    <a href="mailto:batao.clemente@gmail.com" class="btn p">Email me</a>
+    <a href="https://www.linkedin.com/in/sebastião-clemente/" target="_blank" class="btn g">LinkedIn</a>
+    <a href="https://github.com/sebastiao-clemente" target="_blank" class="btn g">GitHub</a>
+  </div>
+  <p class="footnote">Built with HTML, CSS &amp; JavaScript · Sebastião Clemente 2026</p>
+</section>
+
+<script>
+const orb = document.getElementById("orb");
+let x = window.innerWidth/2, y = window.innerHeight/2;
+let tx = x, ty = y;
+
+window.addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; });
+
+(function move(){
+  x += (tx - x) * 0.12;
+  y += (ty - y) * 0.12;
+  orb.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+  requestAnimationFrame(move);
+})();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add("in"); });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".fade").forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
